@@ -86,7 +86,7 @@ export default async function DashboardPage() {
             Has your baby arrived?
           </p>
           <p className="text-sm text-ink/70">
-            Tap here to log her birth date — we&apos;ll start counting her very first month from the day she was born.
+            Tap here to log your baby&apos;s birth date — we&apos;ll start counting their very first month from the day they were born.
           </p>
         </Link>
       )}
@@ -97,7 +97,7 @@ export default async function DashboardPage() {
         {babyName} — {label}
       </h1>
       <p className="text-sm text-ink/65 mb-6">
-        What she needs, what&apos;s changing, and what to expect this month.
+        What you and your baby need, what&apos;s changing, and what to expect this month.
       </p>
       <div className="flex flex-wrap items-center gap-3 mb-6">
         <Link href="/dashboard/archive" className="text-xs font-semibold text-sage-deep">

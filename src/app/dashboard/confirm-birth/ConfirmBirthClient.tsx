@@ -19,7 +19,7 @@ export default function ConfirmBirthClient() {
     setError("");
 
     if (!babyDob) {
-      setError("Let us know her birth date so we can find her first month.");
+      setError("Let us know your baby's birth date so we can find their first month.");
       return;
     }
     if (!deliveryType) {
@@ -121,7 +121,7 @@ export default function ConfirmBirthClient() {
         disabled={loading}
         className="w-full py-3 rounded-full bg-gold-deep text-ivory font-semibold text-sm disabled:opacity-60"
       >
-        {loading ? "Saving…" : "Confirm and start her journey"}
+        {loading ? "Saving…" : "Confirm and start our journey"}
       </button>
 
       <Link

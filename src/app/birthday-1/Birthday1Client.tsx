@@ -46,7 +46,7 @@ export default function Birthday1Client({ babyName }: { babyName: string }) {
           365 days. You did it — both of you.
         </h1>
         <p className="text-ivory/75 text-[15px] mb-8 leading-relaxed">
-          {babyName === "your little one" ? "She's" : `${babyName} is`} one
+          {babyName === "your little one" ? "Your little one is" : `${babyName} is`} one
           today. However this year actually went — the hard nights, the
           small wins, the moments you&apos;ll never quite remember and the ones
           you&apos;ll never forget — you got here. Both of you.
@@ -64,7 +64,7 @@ export default function Birthday1Client({ babyName }: { babyName: string }) {
           disabled={loading}
           className="px-8 py-3 rounded-full bg-gold-deep text-ivory font-semibold text-sm disabled:opacity-60"
         >
-          {loading ? "Just a moment…" : "Continue to her chart"}
+          {loading ? "Just a moment…" : "Continue to my chart"}
         </button>
       </div>
     </div>

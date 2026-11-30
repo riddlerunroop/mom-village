@@ -54,14 +54,14 @@ export default async function MemoriesPage() {
   return (
     <main className="max-w-[700px] mx-auto px-6 py-10">
       <div className="mb-2 text-xs uppercase tracking-[0.12em] text-sage-deep font-semibold">
-        her story, in your words
+        your story, in your words
       </div>
       <h1 className="font-display text-[30px] text-indigo mb-1">
         Memories
       </h1>
       <p className="text-sm text-ink/65 mb-8 max-w-[540px]">
         Log a voice note or a photo in the moment — a symptom and what you
-        gave her, a first word, anything you won&apos;t remember to write
+        gave your baby, a first word, anything you won&apos;t remember to write
         down later. Ask to recall it whenever you need it.
       </p>
 

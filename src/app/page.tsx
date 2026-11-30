@@ -36,13 +36,13 @@ const pillars = [
   {
     num: "1",
     title: "Monthly chart",
-    body: "Money, growth, and what's changing — a new chart unlocked on the first of every month, matched to her actual stage.",
+    body: "Money, growth, and what's changing — a new chart unlocked on the first of every month, matched to your actual stage.",
     href: "/dashboard",
   },
   {
     num: "2",
     title: "Wealth",
-    body: "Government schemes that lower your real costs, a savings plan for these years, and books on money and work — for your own footing, not just hers.",
+    body: "Government schemes that lower your real costs, a savings plan for these years, and books on money and work — for your own footing, not just your baby's.",
     href: "/dashboard/wealth",
   },
   {
@@ -85,10 +85,10 @@ const careCards = [
 // unlocks the day she joins before committing. Labelled as an example, not
 // live data.
 const previewCards = [
-  { label: "Baby's Development", accent: "gold", line: "What's changing for her this month, in plain language." },
+  { label: "Baby's Development", accent: "gold", line: "What's changing for your baby this month, in plain language." },
   { label: "Mum's Wellbeing", accent: "terracotta", line: "What's normal for your body right now, and what's worth a call." },
   { label: "Buy / Arrange Now", accent: "sage", line: "What's actually worth buying this month — nothing you don't need yet." },
-  { label: "Hold Off On", accent: "gold", line: "What to skip for now, so you're not buying ahead of her." },
+  { label: "Hold Off On", accent: "gold", line: "What to skip for now, so you're not buying ahead of your baby." },
   { label: "Movement & Rest", accent: "sage", line: "What kind of activity and rest actually fits this stage." },
   { label: "Appointments & Safety", accent: "terracotta", line: "Checkups, screenings, and warning signs worth knowing about." },
 ];
@@ -203,7 +203,7 @@ export default async function Home() {
       <section className="grid md:grid-cols-[1.1fr_0.9fr] gap-14 items-center max-w-[1080px] mx-auto px-8 py-14 md:py-18">
         <div>
           <div className="text-xs tracking-[0.12em] uppercase text-sage-deep font-semibold mb-3">
-            for every indian mom, month zero to three
+            for every indian mother, from pregnancy to your child&apos;s third birthday
           </div>
           <h1 className="text-[36px] md:text-[46px] text-indigo mb-5">
             Stop googling alone
@@ -211,9 +211,10 @@ export default async function Home() {
             at 3am.
           </h1>
           <p className="text-[17px] text-ink/80 max-w-[460px] mb-7">
-            From your first positive test to her third birthday — one place for
-            what to spend, what to skip, how she&apos;s growing, and moms who
-            already get it.
+            From your first positive test to your child&apos;s third birthday —
+            one place for how your baby is growing, how <em>you&apos;re</em>{" "}
+            recovering, what to spend and what to skip, and mothers who
+            already get it. Because you matter in this story too.
           </p>
           <div className="flex gap-3.5 flex-wrap mb-5">
             {user ? (
@@ -247,6 +248,10 @@ export default async function Home() {
               and all 6 books, every month you&apos;re with us.
             </p>
           )}
+          <p className="font-display italic text-[14px] text-sage-deep mb-1">
+            Your baby&apos;s first 1,000 days are also the start of your next
+            chapter.
+          </p>
           <p className="font-display italic text-[13px] text-sage-deep">
             Built by a mom. Not a corporation selling diapers.
           </p>
@@ -271,7 +276,7 @@ export default async function Home() {
               ))}
             </div>
             <p className="text-[9px] text-ink/55 italic text-center mt-3">
-              an example — yours is matched to her exact month
+              an example — yours is matched to your exact month
             </p>
           </div>
         </div>
@@ -614,8 +619,8 @@ export default async function Home() {
               mom<span className="text-gold">village</span>
             </div>
             <div className="font-display italic text-sm opacity-70">
-              From your first positive test to her third birthday — we&apos;re
-              your village.
+              From your first positive test to your child&apos;s third birthday
+              — we&apos;re your village.
             </div>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs opacity-60 border-t border-ivory/10 pt-6">

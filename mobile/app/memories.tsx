@@ -275,7 +275,7 @@ export default function MemoriesScreen() {
               style={styles.askInput}
               value={question}
               onChangeText={setQuestion}
-              placeholder="What did I give her for the fever last week?"
+              placeholder="What did I give the baby for the fever last week?"
               placeholderTextColor={Colors.ink + "55"}
               multiline
             />

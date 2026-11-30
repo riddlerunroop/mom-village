@@ -22,7 +22,7 @@ export default function AboutPage() {
           Mom&apos;s Village follows one journey — from your first positive
           test through your child&apos;s third birthday — and tries to answer
           the questions that actually come up along the way: what&apos;s
-          normal for your body and hers, what&apos;s worth spending on and
+          normal for your body and your baby&apos;s, what&apos;s worth spending on and
           what isn&apos;t, which government schemes actually apply to you,
           and where to talk to other mothers going through the same stage at
           the same time.

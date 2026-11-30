@@ -111,7 +111,7 @@ export default function AccountChildScreen() {
           />
 
           <Text style={styles.helpText}>
-            Changing {isBorn ? "her date of birth" : "your due date"} updates which Monthly Chart,
+            Changing {isBorn ? "your baby's date of birth" : "your due date"} updates which Monthly Chart,
             Care chart, and vaccination schedule you see right away. Anything already logged
             (vaccination records, memories, check-ins) stays exactly as it is.
           </Text>
@@ -119,7 +119,7 @@ export default function AccountChildScreen() {
           {confirming && (
             <View style={styles.confirmBox}>
               <Text style={styles.confirmText}>
-                You&apos;re changing {isBorn ? "her date of birth" : "your due date"} from{" "}
+                You&apos;re changing {isBorn ? "your baby's date of birth" : "your due date"} from{" "}
                 {originalDate || "—"} to {date}. Continue?
               </Text>
               <View style={styles.rowButtons}>

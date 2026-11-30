@@ -103,7 +103,7 @@ function OnboardingPageInner() {
                   : "text-indigo border-indigo/40"
               }`}
             >
-              She&apos;s here
+              Baby&apos;s here
             </button>
           </div>
 

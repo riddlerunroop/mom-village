@@ -86,7 +86,7 @@ export default async function PastMonthChartPage({
         {babyName} — {label}
       </h1>
       <p className="text-sm text-ink/65 mb-10">
-        What she needed, what was changing, and what to expect that month.
+        What you and your baby needed, what was changing, and what to expect that month.
       </p>
 
       {!isSubscribed ? (

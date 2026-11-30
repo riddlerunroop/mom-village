@@ -155,7 +155,7 @@ export default function AccountForm({
       </div>
 
       <p className="text-[11px] text-ink/45 mb-4">
-        Changing {isBorn ? "her date of birth" : "your due date"} updates
+        Changing {isBorn ? "your baby's date of birth" : "your due date"} updates
         which Monthly Chart, Care chart, and vaccination schedule you see —
         it moves you to a different month/stage immediately. Anything
         you&apos;ve already logged (vaccination records, memories, Care
@@ -164,7 +164,7 @@ export default function AccountForm({
 
       {!isBorn && (
         <p className="text-[11px] text-ink/50 mb-4 italic">
-          Already had your baby? Head to onboarding to record her birth —
+          Already had your baby? Head to onboarding to record your baby&apos;s birth —
           that also unlocks the welcome moment and birthday celebrations.
         </p>
       )}
@@ -177,7 +177,7 @@ export default function AccountForm({
       {confirmingDateChange && (
         <div className="rounded-xl border-2 border-terracotta bg-terracotta/10 px-4 py-3 mb-4">
           <p className="text-sm text-ink/80 mb-2">
-            You&apos;re changing {isBorn ? "her date of birth" : "your due date"}{" "}
+            You&apos;re changing {isBorn ? "your baby's date of birth" : "your due date"}{" "}
             from {originalDate || "—"} to {date}. This will change what you
             see across the app right away. Continue?
           </p>

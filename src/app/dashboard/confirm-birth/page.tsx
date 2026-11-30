@@ -29,8 +29,9 @@ export default async function ConfirmBirthPage() {
           Has {profile?.baby_name || "your little one"} arrived?
         </h1>
         <p className="text-sm text-ink/65 mt-2">
-          Tell us her birth date and we&apos;ll start counting her very first
-          month from the day she was actually born — not your due date.
+          Tell us your baby&apos;s birth date and we&apos;ll start counting
+          their very first month from the day they were actually born — not
+          your due date.
         </p>
       </div>
       <ConfirmBirthClient />
