@@ -107,7 +107,7 @@ export default async function DashboardPage() {
           href="/dashboard/vaccinations"
           className="text-xs font-semibold px-4 py-2 rounded-full border-[1.5px] border-sage-deep text-sage-deep hover:bg-sage-deep/5 transition-colors"
         >
-          Track vaccinations
+          Track vaccinations{!profile!.baby_dob ? " (available after birth)" : ""}
         </Link>
         <Link
           href="/dashboard/memories"

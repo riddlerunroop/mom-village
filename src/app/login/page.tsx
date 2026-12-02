@@ -152,6 +152,11 @@ function LoginPageInner() {
           >
             mom<span className="text-gold-deep">village</span>
           </Link>
+          {step === "phone" && (
+            <p className="font-display text-lg text-indigo mb-1">
+              Your pregnancy-to-age-3 companion
+            </p>
+          )}
           <p className="text-sm text-ink/65">
             {step === "checking"
               ? "Just a second…"

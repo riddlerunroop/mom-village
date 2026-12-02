@@ -41,26 +41,32 @@ const pillars = [
   },
   {
     num: "2",
+    title: "Care Chart",
+    body: "A short daily plan for your own body, food, mind and skin — matched to your stage and how much time and energy you have today.",
+    href: "/dashboard/care",
+  },
+  {
+    num: "3",
     title: "Wealth",
     body: "Government schemes that lower your real costs, a savings plan for these years, and books on money and work — for your own footing, not just your baby's.",
     href: "/dashboard/wealth",
   },
   {
-    num: "3",
+    num: "4",
     title: "The library",
     body: "Six books on money and parenting, written for the Indian home. Free with membership, or buy individually.",
     href: "/dashboard/library",
   },
   {
-    num: "4",
+    num: "5",
     title: "Community",
     body: "One open forum under your real name — search past discussions, ask anything, and see what other mothers at your stage are actually going through.",
     href: "/dashboard/community",
   },
   {
-    num: "5",
+    num: "6",
     title: "Rediscover",
-    body: "Showcase what you make or offer, find what you need, or just explore ideas — and connect with other mothers building something of their own.",
+    body: "Your own space beyond motherhood: list what you make or offer, find other mothers for work or projects, or browse ideas for what to try next. Optional, and separate from the Care Chart.",
     href: "/dashboard/rediscover",
   },
 ];
@@ -86,7 +92,7 @@ const careCards = [
 // live data.
 const previewCards = [
   { label: "Baby's Development", accent: "gold", line: "What's changing for your baby this month, in plain language." },
-  { label: "Mum's Wellbeing", accent: "terracotta", line: "What's normal for your body right now, and what's worth a call." },
+  { label: "Parenting & Your Wellbeing", accent: "terracotta", line: "What's normal for your body right now, and what's worth a call." },
   { label: "Buy / Arrange Now", accent: "sage", line: "What's actually worth buying this month — nothing you don't need yet." },
   { label: "Hold Off On", accent: "gold", line: "What to skip for now, so you're not buying ahead of your baby." },
   { label: "Movement & Rest", accent: "sage", line: "What kind of activity and rest actually fits this stage." },
@@ -342,10 +348,10 @@ export default async function Home() {
               what&apos;s inside
             </div>
             <h2 className="text-[32px] text-indigo mt-2">
-              Five things, always with you
+              Six things, always with you
             </h2>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {pillars.map((p) => (
               <Link
                 key={p.num}
@@ -370,14 +376,15 @@ export default async function Home() {
         <div className="max-w-[1080px] mx-auto">
           <div className="text-center max-w-[560px] mx-auto mb-10">
             <div className="text-xs tracking-[0.12em] uppercase text-terracotta font-semibold">
-              more than a workout
+              the care chart
             </div>
             <h2 className="text-[32px] text-indigo mt-2">
-              Your body, mind, and days — cared for too
+              Your Care Chart: your body, mind, and days, cared for too
             </h2>
             <p className="text-ink/68 text-[15px] mt-3">
-              Matched to your pregnancy or postpartum stage — not a generic
-              &quot;bounce back&quot; plan, and never crunches or guilt.
+              Every day you tell us your time, energy and mood in a few taps, and
+              get a short plan matched to your pregnancy or postpartum stage —
+              not a generic &quot;bounce back&quot; plan, and never guilt.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4.5 mb-8">
@@ -394,6 +401,11 @@ export default async function Home() {
               </Link>
             ))}
           </div>
+          <p className="text-center text-[13px] text-ink/70 mb-3">
+            Looking for work, projects or ideas beyond motherhood? That&apos;s{" "}
+            <Link href={dest("/dashboard/rediscover")} className="text-gold-deep underline">Rediscover</Link>
+            , its own section.
+          </p>
           <p className="text-center text-[13px] text-sage-deep italic font-display">
             Every medical claim here is independently checked against sources
             like ACOG, WHO, and Mayo Clinic before it&apos;s published — see the
@@ -412,7 +424,7 @@ export default async function Home() {
               what you&apos;ll actually see
             </div>
             <h2 className="text-[32px] text-indigo mt-2">
-              A peek at one month&apos;s chart
+              A peek at one month&apos;s Monthly chart
             </h2>
             <p className="text-ink/68 text-[15px] mt-3">
               This is an example, not your real data — the day you join,
@@ -538,6 +550,9 @@ export default async function Home() {
                 Budget map
               </div>
               <div className="font-display text-[34px] my-2">₹49</div>
+              <div className="text-sm text-ink/70 -mt-1 mb-3">
+                One-time, downloadable PDF. Free with any membership.
+              </div>
               <ul className="text-sm space-y-0 mb-4">
                 <li className="py-1.5 border-t border-black/[0.08]">A stage-by-stage cost breakdown — pregnancy &amp; delivery, newborn essentials, first year, toddler years</li>
                 <li className="py-1.5 border-t border-black/[0.08]">Exactly which government schemes lower your real cost (JSSK, PMSMA, PMMVY, free immunizations)</li>

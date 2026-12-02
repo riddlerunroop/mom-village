@@ -18,7 +18,9 @@
 
 **Homepage clarity pass — hero part done, Care Chart / Rediscover / monthly-preview clarity still open:** Roop (on her phone) couldn't see Care Chart on the homepage; Rediscover is there but unclear; monthly chart preview unclear. Do as its own pass after Twilio.
 
-## Update, 2026-12-02 — Razorpay verified, pre-launch audit fixes, NEW PRICING (PUSH + migration_76 PENDING)
+## Update, 2026-12-02 — Razorpay verified, pre-launch audit fixes, NEW PRICING (migration_76 RUN + pushed; S1/J1/J3/C2 push PENDING)
+
+**Later 2026-12-02:** migration_76 confirmed run in Supabase and pricing code pushed. Then done (push pending): **S1** unified urgent-help rule — emergency/thoughts of harming self or baby/sudden confusion → 112 or nearest hospital + ask someone to stay; non-emergency distress → Tele-MANAS 14416; KIRAN etc. secondary (safety page "Start here" box, MH hub banner, Community Guidelines). **J1** login shows "Your pregnancy-to-age-3 companion". **J3** pregnancy dashboard says "Track vaccinations (available after birth)". **C2** Budget Map card says "One-time, downloadable PDF. Free with any membership." **Homepage clarity pass DONE (push pending):** Care Chart is now its own (2nd) pillar card, six pillars total; Care section retitled "Your Care Chart" with how the daily check-in works plus a pointer to Rediscover as a separate section; Rediscover card explains it plainly; monthly preview labelled "Monthly chart" and category renamed "Parenting & Your Wellbeing". **Library gender scan DONE:** no generic gendered baby/child language in the six books — only named characters in anecdotes (legitimately gendered), so no text changed. Still open: M1 mobile menu tap bug (real phone). Next: delete Supabase test phone 915550100001, real-money test from husband's account.
 
 **Razorpay:** `https://www.momvillage.in` verified 2026-12-02. Next: delete Supabase test phone `915550100001`, then real-money test from husband's (no-subscription) account. 15 files for the gender-neutral pass were committed and pushed 2026-12-02; migration_75 already run.
 
