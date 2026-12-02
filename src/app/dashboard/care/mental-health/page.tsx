@@ -116,9 +116,13 @@ export default async function MentalHealthHubPage() {
       <div className="bg-terracotta/10 border border-terracotta/30 rounded-2xl p-5 mb-8">
         <p className="text-sm text-ink/80">
           If you&apos;re in crisis right now, or having thoughts of harming
-          yourself or your baby, please don&apos;t wait —{" "}
+          yourself or your baby, call{" "}
+          <a href="tel:112" className="font-semibold text-terracotta underline">112</a>{" "}
+          or go to the nearest hospital, and ask someone to stay with you. If
+          you&apos;re distressed but not in danger, call{" "}
+          <a href="tel:14416" className="font-semibold text-terracotta underline">Tele-MANAS 14416</a>.{" "}
           <Link href="/safety" className="font-semibold text-terracotta underline">
-            go to emergency numbers and support
+            More numbers and support
           </Link>
           .
         </p>

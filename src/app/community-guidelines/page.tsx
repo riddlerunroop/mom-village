@@ -64,7 +64,8 @@ export default function CommunityGuidelinesPage() {
       <LegalSection title="If you're in crisis">
         <p>
           Community is not equipped for emergencies. If you or your child
-          needs help right now, see{" "}
+          needs help right now, call 112 or go to the nearest hospital. For
+          distress that isn&apos;t an emergency, call Tele-MANAS 14416. See{" "}
           <Link href="/safety" className="text-gold-deep underline">
             Safety &amp; Emergency Support
           </Link>{" "}

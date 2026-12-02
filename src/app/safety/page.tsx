@@ -14,6 +14,20 @@ export default function SafetyPage() {
         for a reply in the app.
       </DisclaimerBox>
 
+      <LegalSection title="Start here">
+        <div className="rounded-xl border border-terracotta/40 bg-terracotta/5 p-4 space-y-3">
+          <p>
+            <span className="font-semibold text-terracotta">In danger, or having thoughts of harming yourself or your baby, or suddenly confused?</span>{" "}
+            Call <a href="tel:112" className="font-semibold text-ink underline">112</a> or
+            go to the nearest hospital right now. Ask someone to stay with you.
+          </p>
+          <p>
+            <span className="font-semibold text-ink">Distressed, but not in immediate danger?</span>{" "}
+            Call <a href="tel:14416" className="font-semibold text-ink underline">Tele-MANAS 14416</a> (free, 24/7).
+          </p>
+        </div>
+      </LegalSection>
+
       <LegalSection title="India emergency numbers">
         <BulletList
           items={[
@@ -52,7 +66,7 @@ export default function SafetyPage() {
           numbness, constant worry or racing thoughts, feeling disconnected
           from your baby, or being unable to sleep even when you have the
           chance are all reasons to reach out — to your doctor, a trusted
-          person, or Tele-MANAS/KIRAN above.
+          person, or Tele-MANAS (14416) above.
         </p>
         <p className="mb-3 font-semibold text-terracotta">
           Postpartum psychosis is rarer but a genuine medical emergency.
@@ -69,10 +83,12 @@ export default function SafetyPage() {
         </p>
         <p>
           If you ever have thoughts of harming yourself or your baby, please
-          call Tele-MANAS or KIRAN above, or go to your nearest hospital
-          right away. If it feels safer or easier in the moment, ask someone
-          you trust — a partner, family member, or friend — to sit with you
-          and help you make that call.
+          call{" "}
+          <a href="tel:112" className="font-semibold underline">112</a> or go
+          to your nearest hospital right away, and ask someone you trust — a
+          partner, family member, or friend — to stay with you. If you&apos;re
+          distressed but not in immediate danger, Tele-MANAS (14416) is there
+          any time, free.
         </p>
       </LegalSection>
 
