@@ -55,14 +55,15 @@ export default function TermsPage() {
 
       <LegalSection title="Membership and payment">
         <p>
-          Membership is billed on a recurring monthly basis. You can cancel
-          anytime from your account settings, which stops future billing —
-          see our{" "}
+          Membership is available as ₹499 per month (renews automatically;
+          you can cancel anytime from your account settings, which stops
+          future billing) or ₹4,400 for a year (a single payment for 12
+          months that does not renew automatically). See our{" "}
           <Link href="/refund-policy" className="text-gold-deep underline">
             Cancellation &amp; Refund Policy
           </Link>{" "}
           for full details. The ₹49 budget map is a separate one-time
-          purchase.
+          purchase, and is included free with any active membership.
         </p>
       </LegalSection>
 

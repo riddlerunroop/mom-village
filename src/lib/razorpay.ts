@@ -74,7 +74,8 @@ export function verifyWebhookSignature(rawBody: string, signature: string): bool
 // same rupee figures separately and should be kept in sync by hand if
 // these ever change.
 export const PRICES = {
-  membershipMonthly: 29900, // ₹299/month
+  membershipMonthly: 49900, // ₹499/month (changed from ₹299, 2026-12-02)
+  membershipYearly: 440000, // ₹4,400 one-time, 12 months, no auto-renewal
   bookIndividual: 24900, // ₹249/book
   bookBundle: 84900, // ₹849 for all six
   budgetMap: 4900, // ₹49 one-time

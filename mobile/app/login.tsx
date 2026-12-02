@@ -12,6 +12,7 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
+  Linking,
 } from "react-native";
 import { router } from "expo-router";
 import { supabase } from "../lib/supabase";
@@ -163,6 +164,17 @@ export default function LoginScreen() {
           </>
         )}
       </View>
+      <Text style={styles.legal}>
+        By continuing you agree to our{" "}
+        <Text style={styles.legalLink} onPress={() => Linking.openURL("https://www.momvillage.in/terms")}>
+          Terms of Use
+        </Text>{" "}
+        and{" "}
+        <Text style={styles.legalLink} onPress={() => Linking.openURL("https://www.momvillage.in/privacy")}>
+          Privacy Policy
+        </Text>
+        .
+      </Text>
       <Text style={styles.tagline}>Built by a mom. Not a corporation selling diapers.</Text>
     </KeyboardAvoidingView>
   );
@@ -213,6 +225,8 @@ const styles = StyleSheet.create({
     color: Colors.ink,
   },
   otpInput: { textAlign: "center", letterSpacing: 6 },
+  legal: { fontSize: 11, color: Colors.ink + "a6", textAlign: "center", marginTop: 16 },
+  legalLink: { textDecorationLine: "underline" },
   error: { color: Colors.terracotta, fontSize: 14, marginBottom: 16 },
   button: {
     backgroundColor: Colors.goldDeep,

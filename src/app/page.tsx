@@ -20,9 +20,9 @@ import ExploreDropdown from "@/components/ExploreDropdown";
 // replaced (2026-07-28, per Roop's review). Same categories/visual
 // language as MonthlyChartGrid, clearly labelled as an example.
 const HERO_PREVIEW = [
-  { label: "Baby's Development", accent: "gold", line: "Her first real smile is likely this month — reflex before, meaning after." },
+  { label: "Baby's Development", accent: "gold", line: "Social smiles often appear around now — reflex before, meaning after." },
   { label: "Buy / Arrange Now", accent: "sage", line: "A well-fitted infant car seat, if you don't have one yet." },
-  { label: "Appointments & Safety", accent: "terracotta", line: "Her 6-week checkup — growth, feeding, and your own recovery." },
+  { label: "Appointments & Safety", accent: "terracotta", line: "Your baby's 10-week vaccine visit — growth, feeding, and your own recovery." },
 ];
 
 // Five pillars, matching what's actually built — 2026-07-27 pre-Razorpay
@@ -102,11 +102,8 @@ const books = [
   { cat: "Parenting", title: "Supporting Your Child's Growing Independence", accent: "terracotta", slug: "supporting-your-childs-growing-independence" },
 ];
 
-const quotes = [
-  { q: "Posted at 2am about the crying. Three moms replied before I even put my phone down.", who: "Mom of a 4-month-old" },
-  { q: "I sold the walker I never needed and bought exactly what month 10 needed instead.", who: "Mom of a 10-month-old" },
-  { q: "First time in this whole journey someone told me what's actually normal, not what's scary.", who: "Mom of a 2-year-old" },
-];
+// Fake testimonial quotes removed 2026-12-02 — none were from real members.
+// Re-add only real, permissioned quotes.
 
 function Jaali({ light = false }: { light?: boolean }) {
   return (
@@ -236,16 +233,16 @@ export default async function Home() {
                   href={dest("/dashboard")}
                   className="text-sm font-semibold px-[22px] py-[11px] rounded-full bg-gold-deep text-ivory hover:opacity-90 transition-opacity"
                 >
-                  Join for ₹299/month
+                  Join from ₹499/month
                 </Link>
               </>
             )}
           </div>
           {!user && (
             <p className="text-[13px] text-ink/55 mb-5 max-w-[440px]">
-              ₹49 is a one-time download — the budget map only. ₹299/month is
-              full membership: the monthly chart, Care, Wealth, Community,
-              and all 6 books, every month you&apos;re with us.
+              ₹49 is a one-time download — the budget map only. Membership
+              (₹499/month, or ₹4,400 for a year) includes the monthly chart,
+              Care, Wealth, Community, all 6 books and the budget map.
             </p>
           )}
           <p className="font-display italic text-[14px] text-sage-deep mb-1">
@@ -513,21 +510,14 @@ export default async function Home() {
               from the community
             </div>
             <h2 className="text-[32px] text-indigo mt-2">Real talk, real village</h2>
+            <p className="text-ink/75 text-base leading-relaxed mt-4">
+              Ask the 2am question, share what worked, and read what other
+              mothers at your stage are asking. One open space, under your
+              real name, with report and block tools and clear community
+              guidelines.
+            </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {quotes.map((q) => (
-              <div
-                key={q.who}
-                className="bg-ivory rounded-t-[90px] rounded-b-xl px-5.5 pt-9.5 pb-6.5 border border-line"
-              >
-                <p className="font-display italic text-base text-ink mb-3.5">
-                  &quot;{q.q}&quot;
-                </p>
-                <p className="text-xs text-sage-deep font-semibold">— {q.who}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-center mt-12 font-display italic text-xl text-terracotta">
+          <p className="text-center mt-4 font-display italic text-xl text-terracotta">
             You&apos;re not doing this alone.
           </p>
         </div>
@@ -564,11 +554,17 @@ export default async function Home() {
               <div className="text-[13px] uppercase tracking-wide font-semibold opacity-70">
                 Village membership
               </div>
-              <div className="font-display text-[34px] my-2">₹299/mo</div>
+              <div className="font-display text-[34px] my-2">₹499/mo</div>
+              <div className="text-sm text-ivory/80 -mt-1 mb-3">
+                or <span className="font-semibold">₹4,400/year</span> — one
+                payment, 12 months, no auto-renewal (about 27% less)
+              </div>
               <ul className="text-sm space-y-0 mb-4">
-                <li className="py-1.5 border-t border-ivory/15">Monthly chart, every month</li>
+                <li className="py-1.5 border-t border-ivory/15">Monthly chart — a new one unlocks on the 1st of each month, and your current month opens immediately when you join</li>
                 <li className="py-1.5 border-t border-ivory/15">All 6 books, included</li>
-                <li className="py-1.5 border-t border-ivory/15">Full access to Wealth, Care Chart, and Community</li>
+                <li className="py-1.5 border-t border-ivory/15">Wealth, Care Chart, Rediscover, Community, Vaccinations and Memories</li>
+                <li className="py-1.5 border-t border-ivory/15">The Budget Map, free for members</li>
+                <li className="py-1.5 border-t border-ivory/15">Monthly plan: cancel anytime, access stays until the period you paid for ends</li>
               </ul>
               <Link
                 href={dest("/dashboard")}
@@ -578,9 +574,6 @@ export default async function Home() {
               </Link>
             </div>
           </div>
-          <p className="text-center font-display italic text-[15px] text-sage-deep mb-10">
-            Most months, what you save covers what you spend.
-          </p>
 
           {/* CREDIBILITY + SAFETY — added 2026-07-27 per Roop's review.
               Personal-bio line replaced 2026-09-22 with Roop's own words —
@@ -596,11 +589,11 @@ export default async function Home() {
               — Roop, Founder of Mom&apos;s Village
             </p>
             <p className="text-sm text-ink/80 leading-relaxed">
-              Every medical, financial, and government-scheme claim in the app
-              is independently checked against primary sources — WHO, CDC,
-              ACOG, Mayo Clinic, RBI, SEBI, and official Indian government
-              portals — before it&apos;s published, not just written from
-              memory.
+              Medical, financial, and government-scheme information in the app
+              is checked against primary sources — such as WHO, CDC, ACOG,
+              RBI, SEBI, and official Indian government portals — before
+              it&apos;s published. It has not been individually reviewed by a
+              doctor or financial adviser.
             </p>
             <p className="text-xs text-ink/65 mt-4 italic">
               This app offers general guidance, not medical or financial

@@ -6,7 +6,7 @@ export const metadata = { title: "Privacy Policy — Mom Village" };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage eyebrow="privacy policy" title="Your privacy" updated="28 July 2026">
+    <LegalPage eyebrow="privacy policy" title="Your privacy" updated="2 December 2026">
       <LegalSection title="The short version">
         <p>
           We collect only what&apos;s needed to run Mom&apos;s Village for
@@ -65,10 +65,12 @@ export default function PrivacyPage() {
             </>,
             <>
               <span className="font-semibold text-ink">Membership/billing status</span> —
-              whether your membership is active, so the app knows what to
-              show you. Payment itself is handled by our payment processor
-              once online payments go live — we don&apos;t store your card or
-              UPI details ourselves.
+              your plan, its status, renewal or expiry dates, and any books or
+              the Budget Map you&apos;ve bought, so the app knows what to show
+              you. Payments are processed by Razorpay. We never see or store
+              your card, UPI or bank details. Razorpay shares with us only the
+              payment and subscription references and status needed to unlock
+              your access.
             </>,
           ]}
         />
@@ -77,14 +79,17 @@ export default function PrivacyPage() {
       <LegalSection title="Who else sees your data">
         <p>
           Mom&apos;s Village is hosted on Supabase (database and file
-          storage) and Vercel (the app itself). Two AI services are used to
-          power specific features, and only receive the minimum needed for
-          that feature: OpenAI (to transcribe voice logs you record) and
-          Anthropic&apos;s Claude (to read vaccination card photos and to
-          answer your own recall questions using only your own logged data).
-          None of these providers are permitted to use your data to train
-          their own models on our behalf, and none of them see your data
-          unless you actively use the feature that requires it.
+          storage) and Vercel (the app itself). Twilio sends the one-time
+          code (OTP) to your phone number when you sign in. Razorpay
+          processes payments. Two AI services are used to power specific
+          features, and only receive the minimum needed for that feature:
+          OpenAI (to transcribe voice logs you record) and Anthropic&apos;s
+          Claude (to read vaccination card photos and to answer your own
+          recall questions using only your own logged data). The AI
+          providers do not see your data unless you actively use the feature
+          that requires it, and we don&apos;t permit them to use it to train
+          their models on our behalf. We keep your data while your account
+          exists, and delete it as described below if you ask us to.
         </p>
       </LegalSection>
 

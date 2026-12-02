@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { loadRazorpayScript } from "@/lib/loadRazorpayScript";
 
 type Status = "idle" | "loading" | "processing" | "error";
-type PurchaseType = "book" | "bundle" | "budget_map";
+type PurchaseType = "book" | "bundle" | "budget_map" | "membership_year";
 
 // Opens Razorpay Checkout for a one-time purchase (an individual book, the
 // six-book bundle, or the ₹49 budget map). Same access model as
@@ -64,7 +64,13 @@ export default function BuyButton({
       order_id: data.orderId,
       name: "Mom Village",
       description:
-        type === "bundle" ? "All six books" : type === "budget_map" ? "Minimum Budget Planner" : "One book",
+        type === "bundle"
+          ? "All six books"
+          : type === "budget_map"
+          ? "Minimum Budget Planner"
+          : type === "membership_year"
+          ? "Yearly membership — 12 months, one-time payment"
+          : "One book",
       theme: { color: "#A97418" },
       handler: () => {
         setStatus("processing");

@@ -20,6 +20,7 @@ export default function AccountMembershipScreen() {
   const [hasSubscription, setHasSubscription] = useState(false);
   const [plan, setPlan] = useState("");
   const [renews, setRenews] = useState("");
+  const [passEnds, setPassEnds] = useState("");
   const [cancelAtPeriodEnd, setCancelAtPeriodEnd] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [cancelling, setCancelling] = useState(false);
@@ -53,6 +54,24 @@ export default function AccountMembershipScreen() {
       );
     } else {
       setHasSubscription(false);
+      // Yearly one-time pass (₹4,400, 12 months, no auto-renewal).
+      const { data: passes } = await supabase
+        .from("user_membership_passes")
+        .select("expires_at")
+        .eq("user_id", user.id)
+        .eq("status", "paid")
+        .gt("expires_at", new Date().toISOString())
+        .order("expires_at", { ascending: false })
+        .limit(1);
+      setPassEnds(
+        passes?.[0]?.expires_at
+          ? new Date(passes[0].expires_at).toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            })
+          : ""
+      );
     }
     setLoading(false);
   }, []);
@@ -100,8 +119,19 @@ export default function AccountMembershipScreen() {
             </View>
             <View>
               <Text style={styles.statusLabel}>
-                {hasSubscription ? (cancelAtPeriodEnd ? "Cancelling" : "Active") : "Not subscribed"}
+                {hasSubscription
+                  ? cancelAtPeriodEnd
+                    ? "Cancelling"
+                    : "Active"
+                  : passEnds
+                  ? "Active — yearly"
+                  : "Not subscribed"}
               </Text>
+              {!hasSubscription && !!passEnds && (
+                <Text style={styles.statusSub}>
+                  Paid until {passEnds} · does not auto-renew
+                </Text>
+              )}
               {hasSubscription && !!plan && (
                 <Text style={styles.statusSub}>
                   {plan}

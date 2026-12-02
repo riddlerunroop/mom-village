@@ -137,6 +137,11 @@ export async function POST(req: NextRequest) {
           .update({ status: "failed" })
           .eq("razorpay_order_id", payment.order_id)
           .eq("status", "created");
+        await service
+          .from("user_membership_passes")
+          .update({ status: "failed" })
+          .eq("razorpay_order_id", payment.order_id)
+          .eq("status", "created");
         break;
       }
 
@@ -162,6 +167,42 @@ async function handleOrderPaid(
   paymentId: string,
   notes: Record<string, string> | undefined
 ) {
+  // Yearly membership pass (₹4,400, 12 months). Checked first.
+  const { data: passRow } = await service
+    .from("user_membership_passes")
+    .select("id, user_id, status")
+    .eq("razorpay_order_id", orderId)
+    .maybeSingle();
+  if (passRow) {
+    if (passRow.status === "paid") return; // already granted — never extend twice for one payment
+
+    // If she buys again while a pass is still running, the new year starts
+    // when the current one ends, so nothing she paid for is lost.
+    const { data: latest } = await service
+      .from("user_membership_passes")
+      .select("expires_at")
+      .eq("user_id", passRow.user_id)
+      .eq("status", "paid")
+      .order("expires_at", { ascending: false })
+      .limit(1);
+    const now = new Date();
+    const latestEnd = latest?.[0]?.expires_at ? new Date(latest[0].expires_at) : null;
+    const startsAt = latestEnd && latestEnd > now ? latestEnd : now;
+    const expiresAt = new Date(startsAt);
+    expiresAt.setFullYear(expiresAt.getFullYear() + 1);
+
+    await service
+      .from("user_membership_passes")
+      .update({
+        status: "paid",
+        razorpay_payment_id: paymentId,
+        starts_at: startsAt.toISOString(),
+        expires_at: expiresAt.toISOString(),
+      })
+      .eq("id", passRow.id);
+    return;
+  }
+
   const { data: bookRow } = await service
     .from("user_book_purchases")
     .select("id")

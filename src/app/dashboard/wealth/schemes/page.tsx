@@ -114,7 +114,7 @@ const SECTIONS: SchemeSection[] = [
       {
         title: "Sukanya Samriddhi Account (SSY)",
         who: "A daughter under 10 — you or her legal guardian open and run the account for her.",
-        what: "A government-backed long-term savings account in her name. The interest rate is set and reviewed by the government each quarter — currently 8.2% per year (Jul–Sep 2026), and it may change. You can deposit ₹250 to ₹1.5 lakh a year, for the first 15 years; the account matures 21 years after you open it. Withdrawals before maturity are restricted to specific situations. This is a long-term, hard-to-access account — not a substitute for money you might need close at hand, like an emergency fund or delivery costs.",
+        what: "A government-backed long-term savings account in her name. The interest rate is set and reviewed by the government each quarter — 8.2% per year for Oct–Dec 2026 (unchanged from the previous quarter), and it may change from 1 January 2027. You can deposit ₹250 to ₹1.5 lakh a year, for the first 15 years; the account matures 21 years after you open it. Withdrawals before maturity are restricted to specific situations. This is a long-term, hard-to-access account — not a substitute for money you might need close at hand, like an emergency fund or delivery costs.",
         how: "Open it at a post office or authorised bank with her birth certificate and your ID/address proof. Confirm the latest rate and paperwork before you deposit.",
         link: "https://www.nsiindia.gov.in/(S(04y0ggnzict2ygyvbl5ox1yi))/InternalPage.aspx?Id_Pk=132",
         linkLabel: "Current small-savings rates — National Savings Institute",

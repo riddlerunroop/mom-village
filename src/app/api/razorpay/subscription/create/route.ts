@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { getRazorpayClient, PRICES } from "@/lib/razorpay";
 
-// Starts the ₹299/month membership checkout. Two steps:
+// Starts the ₹499/month membership checkout. Two steps:
 // 1. Get-or-create the Razorpay Plan for the membership (cached in the tiny
 //    app_config table after the first real call, so this never depends on
 //    Roop manually creating a Plan in the Razorpay dashboard first, and
@@ -43,7 +43,9 @@ export async function POST() {
   const { data: cached } = await service
     .from("app_config")
     .select("value")
-    .eq("key", "razorpay_membership_plan_id")
+    // New key (not the old "razorpay_membership_plan_id") so the cached
+    // ₹299 plan is never reused after the price change to ₹499.
+    .eq("key", "razorpay_membership_plan_id_499")
     .maybeSingle();
 
   if (cached?.value) {
@@ -67,7 +69,7 @@ export async function POST() {
       // app_config first just wins for future calls. Low-stakes, low-odds.
       await service
         .from("app_config")
-        .upsert({ key: "razorpay_membership_plan_id", value: planId, updated_at: new Date().toISOString() });
+        .upsert({ key: "razorpay_membership_plan_id_499", value: planId, updated_at: new Date().toISOString() });
     } catch (err) {
       console.error("Failed to create Razorpay plan:", err);
       return NextResponse.json(

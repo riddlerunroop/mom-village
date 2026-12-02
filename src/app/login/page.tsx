@@ -232,7 +232,13 @@ function LoginPageInner() {
           )}
         </div>
 
-        <p className="text-center text-[13px] text-sage-deep italic font-display mt-6">
+        <p className="text-center text-[11px] text-ink/65 mt-5">
+          By continuing you agree to our{" "}
+          <Link href="/terms" className="underline">Terms of Use</Link> and{" "}
+          <Link href="/privacy" className="underline">Privacy Policy</Link>.
+        </p>
+
+        <p className="text-center text-[13px] text-sage-deep italic font-display mt-4">
           Built by a mom. Not a corporation selling diapers.
         </p>
       </div>

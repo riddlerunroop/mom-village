@@ -15,11 +15,19 @@ export async function hasActiveSubscription(
     .eq("status", "active")
     .maybeSingle();
 
-  if (!data) return false;
-
-  if (data.current_period_end) {
-    return new Date(data.current_period_end) > new Date();
+  if (data) {
+    if (!data.current_period_end) return true;
+    if (new Date(data.current_period_end) > new Date()) return true;
   }
 
-  return true;
+  // Yearly one-time pass (₹4,400, 12 months) — see migration_76.
+  const { data: passes } = await supabase
+    .from("user_membership_passes")
+    .select("expires_at")
+    .eq("user_id", userId)
+    .eq("status", "paid")
+    .gt("expires_at", new Date().toISOString())
+    .limit(1);
+
+  return !!passes && passes.length > 0;
 }

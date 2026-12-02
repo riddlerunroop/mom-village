@@ -342,8 +342,9 @@ export default async function SavingsPage() {
               <p className="font-semibold text-ink mb-1">Public Provident Fund (PPF)</p>
               <p className="mb-2">
                 Minimum deposit ₹500/year, maximum ₹1.5 lakh/year. Interest
-                rate: 7.1% per year for 1 July–30 September 2026, reviewed
-                quarterly. Matures 15 complete financial years after the year
+                rate: 7.1% per year for 1 October–31 December 2026 (unchanged
+                from the previous quarter), reviewed quarterly and may change
+                from 1 January 2027. Matures 15 complete financial years after the year
                 you opened it, extendable afterward in 5-year blocks. Loans
                 and partial withdrawals only under specific conditions.
               </p>
@@ -362,8 +363,8 @@ export default async function SavingsPage() {
                 Opened by a parent or guardian for a daughter under 10. You
                 deposit for 15 years, and the account matures 21 years after
                 opening. Annual deposits range from ₹250 to ₹1.5 lakh,
-                currently earning 8.2% per year (1 July–30 September 2026),
-                also reviewed quarterly. Withdrawals and early closure are
+                earning 8.2% per year for 1 October–31 December 2026 (unchanged
+                from the previous quarter), also reviewed quarterly. Withdrawals and early closure are
                 restricted to specific situations. See the{" "}
                 <Link href="/dashboard/wealth/schemes" className="underline text-gold-deep font-semibold">
                   Government Benefits &amp; Savings Directory
@@ -454,7 +455,8 @@ export default async function SavingsPage() {
 
           <SourceFooter>
             Checked July 2026 against IRDAI, the National Savings Institute,
-            and SEBI. Rates, tax rules, and insurance terms change — dated
+            and SEBI; PPF and SSY rates updated December 2026 from the
+            Ministry of Finance&apos;s notification dated 30 September 2026. Rates, tax rules, and insurance terms change — dated
             figures (like PPF and SSY interest rates) get a fresh check
             before republishing, and on a regular schedule after that.
           </SourceFooter>

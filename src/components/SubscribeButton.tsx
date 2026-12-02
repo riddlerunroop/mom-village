@@ -6,7 +6,7 @@ import { loadRazorpayScript } from "@/lib/loadRazorpayScript";
 
 type Status = "idle" | "loading" | "processing" | "error";
 
-// Opens Razorpay Checkout for the ₹299/month membership. This button only
+// Opens Razorpay Checkout for the ₹499/month membership. This button only
 // ever starts checkout — it never grants access itself. Real activation
 // happens server-side once the webhook (src/app/api/razorpay/webhook)
 // hears back from Razorpay that the subscription actually activated, which
@@ -14,7 +14,7 @@ type Status = "idle" | "loading" | "processing" | "error";
 // instant unlock.
 export default function SubscribeButton({
   className,
-  label = "Join for ₹299/month",
+  label = "Join for ₹499/month",
 }: {
   className?: string;
   label?: string;

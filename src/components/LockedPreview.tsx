@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SubscribeButton from "./SubscribeButton";
+import MembershipOptions from "./MembershipOptions";
 
 // `loggedIn` added 2026-07-30 (Razorpay integration): a logged-in mother
 // who isn't subscribed yet gets a real checkout button right here — no
@@ -30,13 +30,13 @@ export default function LockedPreview({
         {teaser}
       </p>
       {loggedIn ? (
-        <SubscribeButton />
+        <MembershipOptions dark />
       ) : (
         <Link
           href="/#pricing"
           className="inline-block text-sm font-semibold px-6 py-2.5 rounded-full bg-gold-deep text-ivory"
         >
-          Join for ₹299/month
+          See membership options
         </Link>
       )}
       {children && <div className="mt-5 pt-5 border-t border-ivory/15">{children}</div>}
